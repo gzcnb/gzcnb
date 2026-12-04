@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="336" viewBox="0 0 1440 336" role="img" aria-labelledby="title desc">
+  <title id="title">Azitide · Robotics</title>
+  <desc id="desc">移动机器人规划路线与机械臂叠放方块的示意图。</desc>
+  <defs>
+    <linearGradient id="ink" x1="0" x2="1" y1="0" y2=".18">
+      <stop stop-color="#0d1625"/><stop offset="1" stop-color="#0c1e36"/>
+    </linearGradient>
+    <pattern id="grid" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.4" fill="#446a95"/>
+    </pattern>
+    <linearGradient id="fade"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset=".6" stop-color="white" stop-opacity=".65"/><stop offset="1" stop-color="white" stop-opacity=".28"/></linearGradient>
+    <mask id="mesh"><rect width="1440" height="336" fill="url(#fade)"/></mask>
+    <g id="joint">
+      <circle r="29" fill="#0b203b" stroke="#d4e8ff" stroke-width="4"/>
+      <circle r="19" fill="#224a75" stroke="#7ab8fb" stroke-width="2"/>
+      <circle r="6" fill="#badeff"/>
+      <g fill="#0e253f"><circle cy="-13" r="2.5"/><circle cy="13" r="2.5"/><circle cx="-13" r="2.5"/><circle cx="13" r="2.5"/></g>
+    </g>
+    <g id="via"><circle r="7" fill="#101f35" stroke="#69b6ff" stroke-width="3"/></g>
+  </defs>
+  <rect width="1440" height="336" rx="20" fill="url(#ink)"/>
+  <rect width="1440" height="336" rx="20" fill="url(#grid)" mask="url(#mesh)"/>
+  <g font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="25" fill="#a6c2e2">
+    <text x="72" y="81" letter-spacing="3" fill="#6bb8ff">@gzcnb</text>
+    <text x="72" y="265" font-size="27">Robotics <tspan fill="#5099e5">/</tspan> Vision <tspan fill="#5099e5">/</tspan> Control</text>
+  </g>
+  <text x="66" y="204" fill="#f5f9ff" font-size="128" font-family="'Segoe UI',Arial,Helvetica,sans-serif" letter-spacing="-6" font-weight="700">Azitide</text>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- A planned path, with waypoints and a mobile base seen from above. -->
+    <path d="M606 237h78q12 0 20-9l80-80q8-9 21-9h81" stroke="#54a9ff" stroke-width="4" fill="none"/>
+    <path d="M885 139h88l33 34" stroke="#57a2ec" stroke-width="3" stroke-dasharray="7 10" fill="none"/>
+    <g fill="none" stroke="#325274" stroke-width="2.5">
+      <path d="M587 191h82l32-32v-55h55V60h74M691 288h75v-52h71v-52h73v70h39M852 70h60v33h42"/>
+    </g>
+    <use href="#via" x="606" y="237"/><use href="#via" x="697" y="234"/><use href="#via" x="798" y="140"/>
+    <g transform="translate(877 139)">
+      <path d="M0 0 94-47Q118 0 94 47Z" fill="#2878cd" opacity=".16"/>
+      <path d="M51-26Q64 0 51 26M72-36Q91 0 72 36" stroke="#478cce" stroke-width="2" fill="none"/>
+      <rect x="-30" y="-25" width="60" height="50" rx="12" fill="#12375b" stroke="#90c9ff" stroke-width="3"/>
+      <path d="M-16-27H9M-16 27H9" stroke="#8bbff5" stroke-width="6"/>
+      <path d="M15 0-10-11-6 0-10 11Z" fill="#80c9ff"/>
+    </g>
+    <!-- Arm links, revolute joints and parallel gripper. -->
+    <path d="M965 291h410" stroke="#47668b" stroke-width="3"/>
+    <path d="M975 242A173 173 0 0 1 1260 57" fill="none" stroke="#4885bb" opacity=".7" stroke-dasharray="4 10" stroke-width="2"/>
+    <path d="m1007 271 13-22h82l13 22v18h-108Z" fill="#1b385a" stroke="#c4dffc" stroke-width="4"/>
+    <path d="m1031 252 8-45h43l8 45Z" fill="#2d5987" stroke="#c4dffc" stroke-width="4"/>
+    <path d="M1020 273h81" stroke="#6396c6" stroke-width="3"/>
+    <path d="M1061 214 1125 71 1269 127" stroke="#d8eaff" stroke-width="45" fill="none"/>
+    <path d="M1061 214 1125 71 1269 127" stroke="#1d426d" stroke-width="37" fill="none"/>
+    <path d="m1080 171 25-55m63-28 60 23" stroke="#579ee2" stroke-width="6" fill="none"/>
+    <path d="M1256 133v39h26v-39" fill="#244871" stroke="#caddf4" stroke-width="4"/>
+    <use href="#joint" x="1061" y="214"/><use href="#joint" x="1125" y="71"/>
+    <use href="#joint" transform="translate(1269 127) scale(.77)"/>
+    <rect x="1234" y="167" width="70" height="18" rx="5" stroke="#cbe3ff" stroke-width="3" fill="#264e77"/>
+    <path d="M1241 186v12l5 6v17m51-35v12l-5 6v17" fill="none" stroke="#e0eeff" stroke-width="6"/>
+    <rect x="1252" y="199" width="34" height="34" rx="3" fill="#ff9952" stroke="#ffc390" stroke-width="2"/>
+    <path d="M1259 206h20" stroke="#ffd1a6" stroke-width="2"/>
+    <rect x="1249" y="252" width="40" height="37" rx="3" fill="#4f6178" stroke="#99afc5" stroke-width="2.5"/>
+    <circle cx="1269" cy="270" r="8" stroke="#b3c5d7" stroke-width="2" fill="none"/>
+    <path d="M1336 202v50m-7-7 7 7 7-7" fill="none" stroke="#78bafd" stroke-width="3"/>
+  </g>
+</svg>
