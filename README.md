@@ -1,4 +1,4 @@
-![Azitide · 移动机器人、机器视觉与运动控制](./assets/azitide.svg)
+![Azitide · 摄像头和雷达数据汇入共享内存，运动规划与动作执行形成控制闭环](./assets/architecture-light.svg)
 
 你好，我是 **Azitide**。我用 C++ 和 Python 做机器人开发，平时折腾移动机器人、嵌入式视觉和机械臂。这里放项目代码，真机调试的过程和踩过的坑都写在[技术手记](https://azitide.github.io/)里。
 
