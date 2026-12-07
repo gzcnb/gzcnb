@@ -39,6 +39,91 @@
 <path d="M0 0 -14 -7.5 -14 7.5Z" transform="translate(1256.5 209) rotate(90)" fill="#1a7f37"/>
 <path d="M1362 247H1398Q1408 247 1408 237V133Q1408 123 1398 123H1372" fill="none" stroke="#1a7f37" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M0 0 -14 -7.5 -14 7.5Z" transform="translate(1362 123) rotate(180)" fill="#1a7f37"/>
+<!-- One sample every 2.8 s. The feedback from one sample overlaps the next acquisition. -->
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    #signal-flow { display: none; }
+  }
+</style>
+<defs>
+  <g id="blue-packet">
+    <circle r="13" fill="#218bff" opacity=".19"/>
+    <circle r="7.2" fill="#0969da" stroke="#fff" stroke-width="2.4"/>
+  </g>
+  <g id="green-packet">
+    <circle r="13" fill="#2da44e" opacity=".2"/>
+    <circle r="7.2" fill="#1a7f37" stroke="#fff" stroke-width="2.4"/>
+  </g>
+</defs>
+<g id="signal-flow" aria-hidden="true" pointer-events="none">
+  <!-- The lens and radar mark the two live inputs. -->
+  <circle cx="534" cy="128.4" r="4" fill="#0969da" opacity="0">
+    <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite"
+      values="0.2;1;0.2;0.2" keyTimes="0;0.06;0.23;1"/>
+  </circle>
+  <g transform="translate(548 233)">
+    <path d="M0 0 L6 -13.2 A14.5 14.5 0 0 1 14.5 0 Z" fill="#218bff" opacity=".32">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360"
+        dur="2.8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <!-- Samples converge at the junction, then travel together to shared memory. -->
+  <g opacity="0">
+    <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite"
+      values="0;1;1;0;0" keyTimes="0;0.045;0.29;0.32;1"/>
+    <g>
+      <animateMotion path="M692 127 H750 Q760 127 760 137 V178"
+        dur="2.8s" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.31;1" repeatCount="indefinite"/>
+      <use href="#blue-packet"/>
+    </g>
+    <g>
+      <animateMotion path="M692 233 H750 Q760 233 760 223 V178"
+        dur="2.8s" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.31;1" repeatCount="indefinite"/>
+      <use href="#blue-packet"/>
+    </g>
+  </g>
+  <g opacity="0">
+    <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite"
+      values="0;0;1;1;0;0" keyTimes="0;0.3;0.32;0.37;0.405;1"/>
+    <animateMotion path="M760 178 H797" dur="2.8s" calcMode="linear"
+      keyPoints="0;0;1;1" keyTimes="0;0.31;0.405;1" repeatCount="indefinite"/>
+    <use href="#blue-packet"/>
+  </g>
+  <rect x="796" y="100" width="244" height="156" rx="18" stroke="#54aeff" stroke-width="6" fill="none" opacity="0">
+    <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite"
+      values="0;0;0.46;0;0" keyTimes="0;0.37;0.445;0.64;1"/>
+  </rect>
+  <g opacity="0">
+    <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite"
+      values="0;0;1;1;0;0" keyTimes="0;0.49;0.53;0.89;0.94;1"/>
+    <animateMotion path="M1038 178 H1068 Q1078 178 1078 188 V237 Q1078 247 1088 247 H1148"
+      dur="2.8s" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.49;0.94;1" repeatCount="indefinite"/>
+    <use href="#blue-packet"/>
+  </g>
+  <!-- Execution feeds back to planning along the outer path. -->
+  <rect x="1147" y="205" width="219" height="84" rx="15" fill="none" stroke="#4ac26b" stroke-width="6" opacity="0">
+    <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite"
+      values="0.4;0;0;0.4" keyTimes="0;0.16;0.9;1"/>
+  </rect>
+  <g opacity="0">
+    <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite"
+      values="0;0;1;1;0;0" keyTimes="0;0.05;0.095;0.58;0.63;1"/>
+    <animateMotion path="M1364 247 H1398 Q1408 247 1408 237 V133 Q1408 123 1398 123 H1365"
+      dur="2.8s" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.05;0.63;1" repeatCount="indefinite"/>
+    <use href="#green-packet"/>
+  </g>
+  <rect x="1151" y="85" width="211" height="76" rx="11" fill="none" stroke="#2da44e" stroke-width="3" opacity="0">
+    <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite"
+      values="0;0;0.86;0;0" keyTimes="0;0.59;0.68;0.88;1"/>
+  </rect>
+  <g opacity="0">
+    <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite"
+      values="0;0;1;1;0;0" keyTimes="0;0.74;0.78;0.86;0.905;1"/>
+    <animateMotion path="M1256.5 163 V206" dur="2.8s" calcMode="linear"
+      keyPoints="0;0;1;1" keyTimes="0;0.74;0.905;1" repeatCount="indefinite"/>
+    <use href="#green-packet"/>
+  </g>
+</g>
 <!-- Icons by Lucide https://lucide.dev
 ISC License
 
